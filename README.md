@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OneCore Web Client
 
-## Getting Started
+Cliente web para la API de OneCore construido con Next.js, TypeScript, React y Tailwind CSS.
 
-First, run the development server:
+## Configuración
+
+### Variables de Entorno
+
+Crea un archivo `.env.local` en la raíz del proyecto:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:57889/api
+```
+
+O si prefieres usar HTTPS:
+
+```env
+NEXT_PUBLIC_API_URL=https://localhost:57888/api
+```
+
+**Nota importante:** 
+- El puerto **57888** es para **HTTPS**
+- El puerto **57889** es para **HTTP**
+- No uses `https://` con el puerto 57889 ni `http://` con el puerto 57888
+- Si usas HTTPS con certificados autofirmados, el navegador puede bloquear las peticiones. Para desarrollo, se recomienda usar HTTP en el puerto 57889.
+
+### Instalación
+
+```bash
+npm install
+```
+
+### Ejecutar en Desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La aplicación estará disponible en `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Solución de Problemas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### ERR_EMPTY_RESPONSE
 
-## Learn More
+Este error generalmente indica que:
 
-To learn more about Next.js, take a look at the following resources:
+1. **La API no está ejecutándose**: Asegúrate de que la API de OneCore esté corriendo
+2. **Puerto incorrecto**: Verifica que uses el puerto correcto (57888 para HTTPS, 57889 para HTTP)
+3. **Protocolo incorrecto**: Si la API está en HTTP pero intentas HTTPS (o viceversa), cambiará el protocolo en `.env.local`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Problemas con HTTPS
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Si usas HTTPS y obtienes errores de certificado:
 
-## Deploy on Vercel
+- Usa HTTP en desarrollo: `http://localhost:57889/api` (nota: HTTP, no HTTPS)
+- O acepta el certificado autofirmado en el navegador visitando primero `https://localhost:57888` y aceptando la excepción de seguridad
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estructura del Proyecto
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/app` - Páginas de Next.js (App Router)
+- `/components` - Componentes reutilizables
+- `/contexts` - Contextos de React (Auth)
+- `/lib` - Utilidades y cliente API
